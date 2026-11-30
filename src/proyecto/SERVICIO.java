@@ -61,14 +61,14 @@ public class SERVICIO {
 
     // Mostrar información de servicio
     public String mostrarInformacion() {
-        String servicioString = categoria + " | ₡" + costo + " | " + especialista.mostrarNombre();
+        String servicioString = categoria + " | " + MENU.formatearMonto(costo) + " | " + especialista.mostrarNombre();
         
         return servicioString;
     }
     
     // Mostrar línea de factura
     public String mostrarLineaFactura() {
-        String lineaString = nombre + "\n     " + especialista.mostrarNombre() + "  -  ₡" + String.format("%.2f", costo);
+        String lineaString = nombre + "\n     " + especialista.mostrarNombre() + "  -  " + MENU.formatearMonto(costo);
 
         return lineaString;
     }

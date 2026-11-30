@@ -1,7 +1,5 @@
 package proyecto;
 
-import javax.swing.JOptionPane;
-
 public class CATALOGOSERVICIOS {
     private SERVICIO[] servicios;
     private String[] categoriasServicios;
@@ -139,11 +137,5 @@ public class CATALOGOSERVICIOS {
         int indice = ((indiceCategoria - 1) * cantidadServiciosPorCategoria) + (indiceServicio - 1);
 
         return servicios[indice];
-    }
-
-    // Seleccionar servicios (sin uso: la selección se hace en MAIN con getServicio() y CARRITO.agregarServicio())
-    public void seleccionarServicios(CARRITO carrito) {
-        // Código...
-        return;
     }
 }

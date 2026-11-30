@@ -54,6 +54,9 @@ public class MENU {
     public static String mostrarMenuPrincipal(USUARIO usuario) {
         String menu = "========== " + obtenerNombreApp() + " ==========\n" +
                 "Usuario: " + usuario.getNombreCompleto() + "\n" + "\n" +
+                "¿Cómo realizar su compra?\n" +
+                "Primero escoja uno o varios servicios y luego elija el día y la hora de su cita.\n" +
+                "Después confirme sus servicios en el carrito y cancele su orden en facturación.\n" + "\n" +
                 "1. Servicios\n" +
                 "2. Horario\n" +
                 "3. Carrito\n" +
@@ -68,6 +71,21 @@ public class MENU {
         JOptionPane.showMessageDialog(null,
                 "Gracias por preferir " + obtenerNombreApp() + ", " + usuario.getNombreCompleto() + ".\n" +
                 "¡Le esperamos pronto!");
+    }
+
+    // Muestra un aviso con el mismo formato en todo el programa: un título entre líneas "==========" y el mensaje debajo
+    // Se usa, por ejemplo, cuando el carrito está vacío o cuando falta un dato para generar la factura
+    public static void mostrarAviso(String titulo, String mensaje) {
+        JOptionPane.showMessageDialog(null,
+                "========== " + titulo + " ==========\n" + "\n" +
+                mensaje);
+    }
+
+    // Convierte un monto a texto en colones, redondeado a número entero. Ejemplo: 3640.0 --> "₡3640"
+    // Se suma 0.5 antes de convertir a int para redondear correctamente (por ejemplo 3639.9999 --> 3640)
+    public static String formatearMonto(double monto) {
+        int montoEntero = (int) (monto + 0.5);
+        return "₡" + montoEntero;
     }
 
     // Muestra un mensaje de error cuando el usuario ingresa una opción incorrecta. Se retutiliza en diferentes partes del programa

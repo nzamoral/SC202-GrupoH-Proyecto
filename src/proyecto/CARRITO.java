@@ -94,13 +94,13 @@ public class CARRITO {
         String carritoString = "========== SU CARRITO ==========\n";
 
         if (estaVacio()) {
-            carritoString += "\nEl carrito está vacío.";
+            carritoString += "\nNo hay servicios en su carrito. Seleccione la opción 1 (Servicios) para agregar.";
         } else {
             for (int i = 0; i < cantidadServicios; i++) {
                 carritoString += "\n" + (i + 1) + ". " + servicios[i].getNombre()
                         + "\n     " + servicios[i].mostrarInformacion();
             }
-            carritoString += "\n\nSubtotal: ₡" + String.format("%.2f", calcularSubtotal());
+            carritoString += "\n\nSubtotal: " + MENU.formatearMonto(calcularSubtotal());
         }
 
         return carritoString;
@@ -112,7 +112,7 @@ public class CARRITO {
 
         while (rep) {
             if (estaVacio()) {
-                JOptionPane.showMessageDialog(null, mostrarCarrito());
+                MENU.mostrarAviso("SU CARRITO", "No hay servicios en su carrito. Seleccione la opción 1 (Servicios) para agregar.");
                 rep = false;
             } else {
                 String opcion = MENU.pedirDato(mostrarCarrito() + "\n\n"
@@ -140,8 +140,8 @@ public class CARRITO {
                         }
                         break;
                     case "2":
+                        // Al vaciar, el ciclo vuelve a empezar y muestra el aviso de carrito vacío
                         vaciar();
-                        JOptionPane.showMessageDialog(null, "El carrito quedó vacío.");
                         break;
                     case "3":
                         rep = false;
@@ -155,12 +155,14 @@ public class CARRITO {
     }
 
     // Valida que el texto sea un número entre 1 y la cantidad de servicios del carrito
+    // Recorre los números válidos (1, 2, 3...) y compara cada uno, convertido a texto, con lo que digitó el usuario
     private boolean esNumeroEnRango(String texto) {
         boolean valido = false;
 
-        if (texto.matches("[0-9]{1,2}")) {
-            int numero = Integer.parseInt(texto);
-            valido = numero >= 1 && numero <= cantidadServicios;
+        for (int i = 1; i <= cantidadServicios; i++) {
+            if (texto.equals("" + i)) {
+                valido = true;
+            }
         }
 
         return valido;
