@@ -121,7 +121,7 @@ public class HORARIO {
 
             if (dato == null) {
                 rep = false;
-            } else if (dato.matches("[0-9]{1,2}") && Integer.parseInt(dato) >= 1 && Integer.parseInt(dato) <= maximo) {
+            } else if (esNumeroEnRango(dato, maximo)) {
                 numero = Integer.parseInt(dato);
                 rep = false;
             } else {
@@ -130,6 +130,20 @@ public class HORARIO {
         }
 
         return numero;
+    }
+
+    // Valida que el texto sea un número entre 1 y 'maximo'
+    // Recorre los números válidos (1, 2, 3...) y compara cada uno, convertido a texto, con lo que digitó el usuario
+    private boolean esNumeroEnRango(String texto, int maximo) {
+        boolean valido = false;
+
+        for (int i = 1; i <= maximo; i++) {
+            if (texto.equals("" + i)) {
+                valido = true;
+            }
+        }
+
+        return valido;
     }
 
 }

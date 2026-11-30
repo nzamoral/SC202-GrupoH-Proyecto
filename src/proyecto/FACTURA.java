@@ -46,7 +46,7 @@ public class FACTURA {
     // Texto completo de la factura
     public String mostrarFactura() {
         String facturaString = "========== " + MENU.obtenerNombreApp() + " ==========\n"
-                + "FACTURA #" + String.format("%04d", numero) + "\n"
+                + "FACTURA #" + numero + "\n"
                 + "Fecha: " + fecha + "\n"
                 + "Cliente: " + usuario.getNombreCompleto() + "\n"
                 + "Cédula: " + usuario.getCedula() + "\n"
@@ -59,9 +59,9 @@ public class FACTURA {
         }
 
         facturaString += "------------------------------------------\n"
-                + "Subtotal: ₡" + String.format("%.2f", calcularSubtotal()) + "\n"
-                + "IVA (13%): ₡" + String.format("%.2f", calcularImpuesto()) + "\n"
-                + "TOTAL: ₡" + String.format("%.2f", calcularTotal());
+                + "Subtotal: " + MENU.formatearMonto(calcularSubtotal()) + "\n"
+                + "IVA (13%): " + MENU.formatearMonto(calcularImpuesto()) + "\n"
+                + "TOTAL: " + MENU.formatearMonto(calcularTotal());
 
         return facturaString;
     }
@@ -89,7 +89,7 @@ public class FACTURA {
                     rep = false;
                     carrito.vaciar();
                     horario.confirmarReserva();
-                    JOptionPane.showMessageDialog(null, "¡Compra confirmada! Factura #" + String.format("%04d", numero)
+                    JOptionPane.showMessageDialog(null, "¡Compra confirmada! Factura #" + numero
                             + "\nGracias por preferir " + MENU.obtenerNombreApp() + ".");
                     break;
                 case "2":

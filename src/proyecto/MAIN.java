@@ -52,7 +52,7 @@ public class MAIN {
                         // Selección de categorías
                         String categoria;
                         int categoriaInt = 0;
-                        // Selección de servicios ('servicioInt' NO USADO AUN)
+                        // Selección de servicios
                         String servicio;
                         int servicioInt = 0;
                         boolean repServicio1 = true;
@@ -108,9 +108,9 @@ public class MAIN {
                     case "4":
                         // Mostrar factura
                         if (carrito.estaVacio()) {
-                            JOptionPane.showMessageDialog(null, "Su carrito está vacío. Agregue servicios para generar la factura.");
+                            MENU.mostrarAviso("FACTURACIÓN", "No hay servicios en su carrito. Seleccione la opción 1 (Servicios) para agregar.");
                         } else if (!horario.estaDefinido()) {
-                            JOptionPane.showMessageDialog(null, "Primero seleccione un horario para su cita (opción 2 del menú).");
+                            MENU.mostrarAviso("FACTURACIÓN", "Primero seleccione un horario para su cita (opción 2 del menú).");
                         } else {
                             FACTURA factura = new FACTURA(usuarioActivo, carrito, horario);
                             factura.confirmarCompra();
