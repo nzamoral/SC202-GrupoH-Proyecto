@@ -83,7 +83,7 @@ public class CATALOGOSERVICIOS {
                 // Esta fórmula representa cada bloque de servicios agrupados por categoría
                 int indiceServicio = (i * cantidadServiciosPorCategoria) + j;
                 
-                // Cada categoría tiene 3 servicios, entonces cantidadNombrePorCategoria = 3
+                // Cada categoría tiene 3 servicios, entonces cantidadServiciosPorCategoria = 3
                 
                 // Por ejemplo:
                 // i = 0;   j = 1;   -->   (0 * 3) + 1 = 1
