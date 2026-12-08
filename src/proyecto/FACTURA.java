@@ -1,7 +1,5 @@
 package proyecto;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import javax.swing.JOptionPane;
 
 public class FACTURA {
@@ -11,7 +9,6 @@ public class FACTURA {
     private static int contadorFacturas = 0;
 
     private int numero;
-    private String fecha;
     private USUARIO usuario;
     private CARRITO carrito;
     private HORARIO horario;
@@ -20,7 +17,6 @@ public class FACTURA {
     public FACTURA(USUARIO usuario, CARRITO carrito, HORARIO horario) {
         contadorFacturas++;
         this.numero = contadorFacturas;
-        this.fecha = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         this.usuario = usuario;
         this.carrito = carrito;
         this.horario = horario;
@@ -47,7 +43,6 @@ public class FACTURA {
     public String mostrarFactura() {
         String facturaString = "========== " + MENU.obtenerNombreApp() + " ==========\n"
                 + "FACTURA #" + numero + "\n"
-                + "Fecha: " + fecha + "\n"
                 + "Cliente: " + usuario.getNombreCompleto() + "\n"
                 + "Cédula: " + usuario.getCedula() + "\n"
                 + "Teléfono: " + usuario.getTelefono() + "\n"
